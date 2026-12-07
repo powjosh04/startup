@@ -66,10 +66,14 @@ React.useEffect(() => {
 //Remove post
 async function removePost(id) {
   try {
-    await fetch(`/api/events/${id}`, {
+    const response = await fetch(`/api/events/${id}`, {
       method: 'DELETE',
       credentials: 'include',
     });
+
+    if (!response.ok) {
+      throw new Error(`Delete failed: ${response.status}`);
+    }
 
     setPosts((currentPosts) =>
       currentPosts.filter(
@@ -162,7 +166,7 @@ async function handleAddEvent(e) {
 
   {posts.map((post) => (
     <article
-      key={post.id}
+      key={post._id}
       className="col-12 col-sm-6 col-lg-4"
     >
       <div className="card shadow-sm border-start border-4 border-primary h-100">

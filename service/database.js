@@ -60,7 +60,11 @@ function getEvents() {
 }
 
 async function removeEvent(id) {
-  await eventCollection.deleteOne({ id });
+  console.log('Attempting to delete:', id);
+
+  const result = await eventCollection.deleteOne({ id });
+
+  console.log(result);
 }
 
 function getEvent(id) {
@@ -75,5 +79,6 @@ module.exports = {
   removeUserToken,
   addEvent,
   getEvents,
+  getEvent,
   removeEvent,
 };
