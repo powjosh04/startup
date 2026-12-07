@@ -58,6 +58,10 @@ async function loadEvents() {
   }
 }
 
+React.useEffect(() => {
+  loadEvents();
+}, []);
+
 
 //Remove post
 async function removePost(id) {
