@@ -11,9 +11,11 @@ React.useEffect(() => {
   console.log('Creating websocket...');
 
   const protocol =
-    window.location.protocol === 'https:' ? 'wss' : 'ws';
+  window.location.protocol === 'https:' ? 'wss' : 'ws';
 
-  const socket = new WebSocket('ws://localhost:4000');
+const socket = new WebSocket(
+  `${protocol}://${window.location.host}`
+);
 
   console.log(socket);
 
