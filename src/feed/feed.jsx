@@ -19,10 +19,6 @@ const socket = new WebSocket(
 
   console.log(socket);
 
-  socket.onopen = () => {
-    console.log('WebSocket connected');
-  };
-
   socket.onmessage = (event) => {
   const msg = JSON.parse(event.data);
 
@@ -30,10 +26,6 @@ const socket = new WebSocket(
     [msg.message, ...current].slice(0, 10)
   );
 };
-
-  socket.onclose = () => {
-    console.log('WebSocket disconnected');
-  };
 
   socket.onerror = (e) => {
     console.log('WebSocket error', e);
