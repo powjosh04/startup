@@ -171,7 +171,7 @@ apiRouter.post('/events', verifyAuth, async (req, res) => {
 
   await DB.addEvent(event);
   broadcastEvent({
-  message: `New event at ${event.location}`,
+  message: `🍕 New event at ${event.location}`,
 });
 
   res.send(event);
