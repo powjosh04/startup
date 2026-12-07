@@ -1,4 +1,14 @@
 const { WebSocketServer, WebSocket } = require('ws');
+const connections = [];
+function broadcastEvent(message) {
+  const data = JSON.stringify(message);
+
+  connections.forEach((client) => {
+    if (client.readyState === WebSocket.OPEN) {
+      client.send(data);
+    }
+  });
+}
 
 function peerProxy(httpServer) {
   // Create a websocket object
@@ -6,6 +16,7 @@ function peerProxy(httpServer) {
 
   socketServer.on('connection', (socket) => {
     socket.isAlive = true;
+    connections.push(socket);
 
     // Forward messages to everyone except the sender
     socket.on('message', function message(data) {
@@ -33,4 +44,7 @@ function peerProxy(httpServer) {
   }, 10000);
 }
 
-module.exports = { peerProxy };
+module.exports = {
+  peerProxy,
+  broadcastEvent,
+};

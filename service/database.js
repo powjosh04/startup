@@ -18,7 +18,6 @@ const eventCollection = db.collection('events');
     console.log('Connected to MongoDB');
   } catch (err) {
     console.error(err);
-    process.exit(1);
   }
 })();
 

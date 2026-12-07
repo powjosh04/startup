@@ -8,23 +8,28 @@ export function Feed() {
 ]);
 
 React.useEffect(() => {
-  const messages = [
-    'User123 just posted pizza in the Engineering Building!',
-    'CampusBot found bagels in the Library!',
-    'Student Government posted donuts in the Student Center!',
-    'Wellness Club posted fruit cups near the library!',
-  ];
+  console.log('Creating websocket...');
 
-  const interval = setInterval(() => {
-    const randomMessage =
-      messages[Math.floor(Math.random() * messages.length)];
+  const protocol =
+    window.location.protocol === 'https:' ? 'wss' : 'ws';
 
-    setNotifications((current) =>
-      [randomMessage, ...current].slice(0, 10)
-    );
-  }, 10000);
+  const socket = new WebSocket('ws://localhost:4000');
 
-  return () => clearInterval(interval);
+  console.log(socket);
+
+  socket.onopen = () => {
+    console.log('WebSocket connected');
+  };
+
+  socket.onclose = () => {
+    console.log('WebSocket disconnected');
+  };
+
+  socket.onerror = (e) => {
+    console.log('WebSocket error', e);
+  };
+
+  return () => socket.close();
 }, []);
 
 //Set posts
@@ -33,24 +38,24 @@ const [posts, setPosts] = React.useState([]);
 //Load posts from backend
 async function loadEvents() {
   try {
-    const response = await fetch( '/api/events', {
+    const response = await fetch('/api/events', {
       credentials: 'include',
     });
 
-
-    console.log(response.status);
     const events = await response.json();
 
-    setPosts(events);
+    if (Array.isArray(events)) {
+      setPosts(events);
+    } else {
+      console.error('Events is not an array', events);
+      setPosts([]);
+    }
   } catch (error) {
     console.error('Failed to load events', error);
+    setPosts([]);
   }
 }
 
-//Load events on component start
-React.useEffect(() => {
-  loadEvents();
-}, []);
 
 //Remove post
 async function removePost(id) {
