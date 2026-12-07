@@ -2,6 +2,7 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const cookieParser = require('cookie-parser');
 const uuid = require('uuid');
+const { peerProxy } = require('./peerProxy');
 
 const app = express();
 const apiRouter = express.Router();
@@ -198,9 +199,11 @@ app.use((_req, res) => {
   });
 });
 
-app.listen(port, () => {
+const httpService = app.listen(port, () => {
   console.log(`Listening on port ${port}`);
 });
+
+peerProxy(httpService);
 
 apiRouter.post(
   '/upload',
