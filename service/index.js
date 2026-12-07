@@ -2,7 +2,10 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const cookieParser = require('cookie-parser');
 const uuid = require('uuid');
-const { peerProxy } = require('./peerProxy');
+const {
+  peerProxy,
+  broadcastEvent,
+} = require('./peerProxy');
 
 const app = express();
 const apiRouter = express.Router();
@@ -167,6 +170,9 @@ apiRouter.post('/events', verifyAuth, async (req, res) => {
   };
 
   await DB.addEvent(event);
+  broadcastEvent({
+  message: `New event at ${event.location}`,
+});
 
   res.send(event);
 });

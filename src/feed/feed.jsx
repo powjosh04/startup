@@ -21,6 +21,14 @@ React.useEffect(() => {
     console.log('WebSocket connected');
   };
 
+  socket.onmessage = (event) => {
+  const msg = JSON.parse(event.data);
+
+  setNotifications((current) =>
+    [msg.message, ...current].slice(0, 10)
+  );
+};
+
   socket.onclose = () => {
     console.log('WebSocket disconnected');
   };
