@@ -152,7 +152,7 @@ apiRouter.delete('/auth/logout', async (req, res) => {
 
 
 //Get food events endpoint
-apiRouter.get('/events', verifyAuth, async (req, res) => {
+apiRouter.get('/events', async (req, res) => {
   const events = await DB.getEvents();
 
   res.send(events);
