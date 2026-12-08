@@ -129,16 +129,11 @@ async function handleAddEvent(e) {
     <div className="app-main container-fluid py-5">
   <div className="container">
 
-        {/* WEBSOCKET PLACEHOLDER */}
+        {/* WEBSOCKET*/}
   <section className="mb-5 bg-white p-4 rounded shadow border-start border-4 border-primary">
     <h2 className="h5 fw-semibold text-primary mb-2">
       Live Updates
     </h2>
-
-    <p className="text-muted">
-      Simulated real-time notifications. This will later be replaced with
-      actual WebSocket messages from the server.
-    </p>
 
     <ul className="list-group mt-3">
       {notifications.map((message, index) => (
@@ -151,15 +146,6 @@ async function handleAddEvent(e) {
       ))}
     </ul>
   </section>
-
-    {/* DATABASE PLACEHOLDER */}
-    <section className="mb-5">
-      <h2 className="h4 fw-bold text-primary mb-2">Current Food Events</h2>
-      <p className="text-muted">
-        These posts represent items stored in the database.
-        Users will be able to remove events once the food is gone.
-      </p>
-    </section>
 
 {/* POSTS GRID */}
 <section className="row g-4 mb-5">
