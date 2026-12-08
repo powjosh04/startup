@@ -142,12 +142,12 @@ For this deliverable I did the following. I checked the box `[x]` and added a de
 
 For this deliverable I did the following. I checked the box `[x]` and added a description for things I completed.
 
-- [ ] I completed the prerequisites for this deliverable (Simon deployed, GitHub link, Git commits)
-- [ ] **Backend listens for WebSocket connection** - I did not complete this part of the deliverable.
-- [ ] **Frontend makes WebSocket connection** - I did not complete this part of the deliverable.
-- [ ] **Data sent over WebSocket connection** - I did not complete this part of the deliverable.
-- [ ] **WebSocket data displayed** - I did not complete this part of the deliverable.
-- [ ] **Application is fully functional** - I did not complete this part of the deliverable.
+- [x] I completed the prerequisites for this deliverable (Simon deployed, GitHub link, Git commits)-Simon deployed 12/7, 10 git commits 12/7
+- [x] **Backend listens for WebSocket connection** - Backend listens for websocket connection.
+- [x] **Frontend makes WebSocket connection** - Frontend posts to websocket connection
+- [x] **Data sent over WebSocket connection** - data is sent and received over websocket.
+- [x] **WebSocket data displayed** - Notifications are displayed through websocket
+- [x] **Application is fully functional** - All intended features are implemented!
 
 Change from my development environment!
 
